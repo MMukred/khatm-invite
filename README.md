@@ -109,6 +109,10 @@ address bar keeps the `athar.my` URL.
 3. Worker → **Settings → Domains & Routes → Add → Route**:
    - Zone: `athar.my`
    - Route: `www.athar.my/nusayba*`
+
+   A path Route takes precedence over the main `www.athar.my` site. If another
+   Worker already holds a route for `www.athar.my/nusayba*`, remove that old
+   route first.
 4. Make sure **Settings → Pages → Custom domain** in the GitHub repository is
    empty. If it still shows `nusayba.athar.my`, remove it — otherwise GitHub
    Pages redirects away from `github.io` and the Worker shows a 502 page.

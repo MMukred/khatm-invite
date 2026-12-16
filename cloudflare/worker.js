@@ -22,6 +22,8 @@ const PASS_HEADERS = [
   'last-modified',
   'cache-control',
   'expires',
+  'accept-ranges',
+  'content-range',
 ];
 
 export default {
@@ -70,6 +72,7 @@ export default {
           accept: request.headers.get('accept') || '*/*',
           'accept-language': request.headers.get('accept-language') || 'ar',
           'user-agent': request.headers.get('user-agent') || 'athar-nusayba-proxy',
+          ...(request.headers.has('range') ? { range: request.headers.get('range') } : {}),
         },
         redirect: 'manual',
       });
