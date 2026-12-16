@@ -1,0 +1,4 @@
+# Social apps need to fetch the page to build a link preview.
+# Search engines are kept out by <meta name="robots" content="noindex, nofollow">.
+User-agent: *
+Allow: /
