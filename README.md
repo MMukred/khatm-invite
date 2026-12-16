@@ -13,8 +13,6 @@ navy + gold + ivory, Amiri / Amiri Quran / Tajawal, the arch cover, countdown,
 map / Waze / calendar / share actions, and the RSVP card.
 
 RSVP answers are stored in a **private Google Sheet** owned by the organizer.
-See [SETUP-RSVP.md](SETUP-RSVP.md) — it takes about 5 minutes.
-
 ---
 
 ## Before you share the link
