@@ -57,9 +57,9 @@ button,a.btn{font:inherit}
 @media (hover:hover){.env:hover{transform:translateY(-3px) rotateX(2deg)}}
 .env::before{content:"";position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(ellipse at 50% 58%,rgba(227,197,103,.24),transparent 66%);filter:blur(20px);z-index:0}
 .env-back{position:absolute;inset:0;z-index:0;border-radius:10px;border:1px solid #b8912a;background:repeating-linear-gradient(45deg,rgba(201,162,44,.1) 0 2px,transparent 2px 15px),linear-gradient(160deg,#efe4cc,#dfcda7);box-shadow:inset 0 0 0 6px rgba(255,255,255,.16)}
-.card{position:absolute;left:8%;right:8%;top:5%;height:84%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 12px;background:radial-gradient(ellipse at 50% 0%,#fffdf8,var(--ivory) 62%);border:1.5px solid var(--gold);border-radius:130px 130px 6px 6px;box-shadow:0 12px 26px rgba(0,0,0,.22),inset 0 0 0 5px rgba(201,162,44,.1);opacity:0;transform:translateY(10%) scale(.97);transition:opacity .3s ease .38s,transform .8s cubic-bezier(.18,.75,.25,1) .38s;will-change:transform,opacity}
-.card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,44,.4);border-radius:124px 124px 4px 4px;pointer-events:none}
-.card img{width:clamp(28px,7.6vw,36px);height:auto;margin-bottom:2px}
+.env .card{position:absolute;left:8%;right:8%;top:5%;height:84%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 12px;background:radial-gradient(ellipse at 50% 0%,#fffdf8,var(--ivory) 62%);border:1.5px solid var(--gold);border-radius:130px 130px 6px 6px;box-shadow:0 12px 26px rgba(0,0,0,.22),inset 0 0 0 5px rgba(201,162,44,.1);opacity:0;transform:translateY(10%) scale(.97);transition:opacity .3s ease .38s,transform .8s cubic-bezier(.18,.75,.25,1) .38s;will-change:transform,opacity}
+.env .card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,44,.4);border-radius:124px 124px 4px 4px;pointer-events:none}
+.env .card img{width:clamp(28px,7.6vw,36px);height:auto;margin-bottom:2px}
 .card-bism{font:400 11px/1.6 'Amiri Quran','Amiri',serif;color:#8b6f1f}
 .card-ayah{font:400 clamp(12px,3.4vw,15px)/1.8 'Amiri Quran','Amiri',serif;color:var(--navy)}
 .card-orn{display:block;width:46px;height:1px;background:var(--gold);position:relative;margin:2px 0}
@@ -71,7 +71,7 @@ button,a.btn{font:inherit}
 .seal::before{content:"";position:absolute;inset:5px;border:1px dashed rgba(27,44,75,.45);border-radius:50%}
 #cover.opening .seal{opacity:0;transform:translate(-50%,28px) scale(.55) rotate(28deg)}
 #cover.opening .env-flap{transform:rotateX(-172deg);z-index:1}
-#cover.opening .card{opacity:1;transform:translateY(-54%) scale(1.03)}
+#cover.opening .env .card{opacity:1;transform:translateY(-54%) scale(1.03)}
 #cover.opening .cover-top,#cover.opening .cover-bottom{opacity:0;transform:translateY(-10px)}
 .cover-bottom{gap:12px}
 .cover-bottom .to{font-size:15px;opacity:.85}
@@ -86,7 +86,7 @@ button,a.btn{font:inherit}
 .sound .icon-off{display:none}
 .sound.is-off .icon-on{display:none}
 .sound.is-off .icon-off{display:block}
-@media (max-width:350px){.card-bism{display:none}.card{gap:1px}.card img{width:24px}.card-orn{margin:0}.card-name{font-size:18px}}
+@media (max-width:350px){.card-bism{display:none}.env .card{gap:1px}.env .card img{width:24px}.card-orn{margin:0}.card-name{font-size:18px}}
 @media (max-height:640px){#cover{gap:12px;justify-content:flex-start;overflow-y:auto;padding-top:24px}.cover-top img{width:52px}.cover-title{font-size:22px}.cover-name{font-size:25px}.env{width:min(260px,72vw)}.cover-bottom .hint{display:none}}
 </style>
 </head>
@@ -275,6 +275,67 @@ main{max-width:520px;margin:0 auto;background:var(--ivory);min-height:100%;box-s
     <p class="note">جزاكم الله خيرًا، ونسعد بلقائكم.</p>
     <button type="button" class="linkbtn" id="editBtn">تعديل الرد</button>
   </div>
+</section>
+
+<style>
+#congrats{padding:8px 22px 40px;background:var(--ivory);scroll-margin-top:16px}
+.gb-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;margin-bottom:16px}
+.gb-head h3{font:700 28px/1.3 'Amiri',serif;color:var(--navy)}
+.gb-head p{font-size:15px;color:var(--soft);max-width:36ch}
+.gb-head .orn{margin-bottom:4px}
+.gb-head .orn i{width:46px}
+.gb-form textarea{width:100%;font:16px/1.7 'Tajawal',sans-serif;padding:12px 14px;border:1.5px solid #D9D2BE;border-radius:12px;background:var(--ivory);color:var(--ink);resize:vertical;min-height:100px;display:block}
+.gb-form textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,44,.22)}
+.gb-form textarea[aria-invalid="true"]{border-color:#B42318}
+.gb-count{display:flex;justify-content:flex-end;font-size:12.5px;color:var(--soft);margin-top:4px}
+.gb-send{background:linear-gradient(180deg,#263c63,#1B2C4B)}
+.gb-send:hover{background:#14213a}
+.gb-send:disabled{opacity:.55;cursor:not-allowed}
+.gb-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 2px 12px}
+.gb-list-head h4{margin:0;font:700 22px/1.3 'Amiri',serif;color:var(--navy);display:flex;align-items:center;gap:8px}
+.gb-pill{display:inline-grid;place-items:center;min-width:26px;height:24px;padding:0 8px;border-radius:999px;background:var(--navy);color:var(--gold2);font:700 13px/1 'Tajawal',sans-serif}
+.gb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.gb-item{position:relative;background:#fff;border:1px solid #E7DFC9;border-inline-start:3px solid var(--gold);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:7px;box-shadow:0 2px 10px rgba(27,44,75,.04);overflow-wrap:anywhere}
+.gb-item.is-new{animation:gbIn .6s cubic-bezier(.2,.7,.3,1)}
+@keyframes gbIn{0%{opacity:0;transform:translateY(-10px);background:#FBF3D9}100%{opacity:1;transform:none;background:#fff}}
+.gb-meta{display:flex;align-items:center;gap:9px;min-width:0}
+.gb-avatar{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f0d888,#c9a22c 65%,#9c7714);color:var(--navy2);font:700 18px/1 'Amiri',serif;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.gb-who{display:flex;flex-direction:column;min-width:0}
+.gb-name{font:700 16.5px/1.35 'Tajawal',sans-serif;color:var(--navy)}
+.gb-time{font-size:12px;color:var(--soft)}
+.gb-msg{margin:0;font-size:16px;line-height:1.8;color:var(--ink);white-space:pre-line}
+.gb-empty{padding:20px 14px;text-align:center;color:var(--soft);font-size:15px;border:1.5px dashed #D9D2BE;border-radius:14px;background:rgba(255,255,255,.55)}
+</style>
+<section id="congrats" aria-labelledby="congratsH">
+  <div class="gb-head">
+    <div class="orn" aria-hidden="true"><i></i><s></s><i></i></div>
+    <h3 id="congratsH">شاركونا التهنئة</h3>
+    <p>اتركوا كلمة طيبة لنسيبة وأهلها، وستظهر تهنئتكم هنا.</p>
+  </div>
+  <form class="card gb-form" id="congratsForm" novalidate>
+    <div>
+      <label for="cName">الاسم</label>
+      <input id="cName" name="name" type="text" autocomplete="name" placeholder="اكتب اسمك" maxlength="80" required>
+    </div>
+    <div>
+      <label for="cMsg">تهنئتكم</label>
+      <textarea id="cMsg" name="message" rows="3" maxlength="300" placeholder="اكتبوا تهنئتكم هنا…" required aria-describedby="cCountTxt"></textarea>
+      <div class="gb-count" id="cCountTxt"><span id="cCount">0</span> من 300</div>
+    </div>
+    <div class="hp" aria-hidden="true">
+      <label for="cWebsite">Website</label>
+      <input id="cWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <button class="send gb-send" type="submit" id="cSendBtn" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><span id="cSendTxt">أضف تهنئتكم</span></button>
+    <p class="note" id="congratsNote" role="status" aria-live="polite">ستظهر تهنئتكم للجميع على هذه الصفحة.</p>
+  </form>
+
+  <div class="gb-list-head">
+    <h4>تهاني الأحبة <span class="gb-pill" id="cCountBadge" hidden>0</span></h4>
+    <button type="button" class="linkbtn" id="cRefreshBtn">تحديث</button>
+  </div>
+  <p class="gb-empty" id="cEmpty">جارٍ تحميل التهاني…</p>
+  <ul class="gb-list" id="cList"></ul>
 </section>
 
 <style>
@@ -657,6 +718,8 @@ footer .music-credit a{color:var(--gold2);text-decoration:underline;text-underli
       try {
         localStorage.setItem('khatm-rsvp-name', reply.name);
       } catch (err) { /* storage unavailable */ }
+      const gbName = $('cName');
+      if (gbName && !gbName.value.trim()) gbName.value = reply.name;
       nameInput.removeAttribute('aria-invalid');
       setNote(DEFAULT_NOTE, false);
       showDone(reply);
@@ -669,6 +732,333 @@ footer .music-credit a{color:var(--gold2);text-decoration:underline;text-underli
       sendTxt.textContent = originalLabel;
     }
   });
+
+  // ---- Congrats wall ------------------------------------------
+  const congratsForm = $('congratsForm');
+  const cName = $('cName');
+  const cMsg = $('cMsg');
+  const cCount = $('cCount');
+  const cSendBtn = $('cSendBtn');
+  const cSendTxt = $('cSendTxt');
+  const congratsNote = $('congratsNote');
+  const cList = $('cList');
+  const cEmpty = $('cEmpty');
+  const cCountBadge = $('cCountBadge');
+  const cRefreshBtn = $('cRefreshBtn');
+  const CONGRATS_DEFAULT_NOTE = 'ستظهر تهنئتكم للجميع على هذه الصفحة.';
+  const CONGRATS_EMPTY = 'لا توجد تهنئات بعد — كن أول من يترك كلمة طيبة.';
+  const MAX_MESSAGE = 300;
+
+  let congrats = [];            // newest first
+  let congratsTotal = 0;
+  let congratsLoaded = false;   // a GET has succeeded at least once
+  let congratsReady = false;    // true only after the updated backend answers
+  let congratsSending = false;
+  let congratsReq = 0;
+
+  let gbDateFmt = null;
+  try {
+    gbDateFmt = new Intl.DateTimeFormat('ar', {
+      calendar: 'gregory',
+      numberingSystem: 'latn',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+  } catch (err) { gbDateFmt = null; }
+
+  function formatGbDate(ms) {
+    const d = new Date(ms);
+    if (isNaN(d.getTime())) return '';
+    if (gbDateFmt) { try { return gbDateFmt.format(d); } catch (err) { /* fall through */ } }
+    return d.toLocaleDateString('ar');
+  }
+
+  function cleanCongratsName(value) {
+    return String(value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  }
+
+  function cleanCongratsMessage(value) {
+    return String(value || '')
+      .replace(/\r\n?/g, '\n')
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ')
+      .split('\n')
+      .map((line) => line.replace(/[ \t]+/g, ' ').trim())
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .replace(/^\n+|\n+$/g, '')
+      .trim()
+      .slice(0, MAX_MESSAGE);
+  }
+
+  function normalizeCongrats(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const name = cleanCongratsName(raw.name) || 'ضيف كريم';
+    const message = String(raw.message == null ? '' : raw.message).trim().slice(0, MAX_MESSAGE);
+    if (!message) return null;
+    const id = String(raw.id == null ? '' : raw.id).slice(0, 80);
+    return {
+      id: id || ('m-' + Date.now() + '-' + Math.random().toString(36).slice(2)),
+      name: name,
+      message: message,
+      at: Number(raw.at) || 0
+    };
+  }
+
+  function setCongratsNote(text, isError) {
+    congratsNote.textContent = text;
+    congratsNote.classList.toggle('err', !!isError);
+  }
+
+  function updateMsgCount() {
+    cCount.textContent = String(Array.from(cMsg.value).length);
+  }
+
+  function buildCongratsItem(msg, isNew) {
+    const li = document.createElement('li');
+    li.className = 'gb-item' + (isNew ? ' is-new' : '');
+    li.dataset.id = msg.id;
+
+    const meta = document.createElement('div');
+    meta.className = 'gb-meta';
+
+    const avatar = document.createElement('span');
+    avatar.className = 'gb-avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    const chars = Array.from(msg.name);
+    avatar.textContent = chars.length ? chars[0] : '✓';
+
+    const who = document.createElement('div');
+    who.className = 'gb-who';
+    const name = document.createElement('span');
+    name.className = 'gb-name';
+    name.textContent = msg.name;
+    who.appendChild(name);
+
+    const timeText = msg.at > 0 ? formatGbDate(msg.at) : '';
+    if (timeText) {
+      const time = document.createElement('time');
+      time.className = 'gb-time';
+      time.dateTime = new Date(msg.at).toISOString();
+      time.textContent = timeText;
+      who.appendChild(time);
+    }
+
+    meta.appendChild(avatar);
+    meta.appendChild(who);
+
+    const text = document.createElement('p');
+    text.className = 'gb-msg';
+    text.textContent = msg.message;
+
+    li.appendChild(meta);
+    li.appendChild(text);
+    return li;
+  }
+
+  function renderCongrats(highlightId) {
+    const frag = document.createDocumentFragment();
+    congrats.forEach((msg) => {
+      frag.appendChild(buildCongratsItem(msg, highlightId && msg.id === highlightId));
+    });
+    cList.textContent = '';
+    cList.appendChild(frag);
+
+    const has = congrats.length > 0;
+    cCountBadge.hidden = !has;
+    cCountBadge.textContent = String(Math.max(congratsTotal, congrats.length));
+    if (has) {
+      cEmpty.hidden = true;
+    } else {
+      cEmpty.hidden = false;
+      cEmpty.textContent = CONGRATS_EMPTY;
+    }
+  }
+
+  async function loadCongrats(opts) {
+    opts = opts || {};
+    const req = ++congratsReq;
+    cRefreshBtn.disabled = true;
+    if (!opts.silent) cEmpty.textContent = 'جارٍ تحميل التهاني…';
+    try {
+      const res = await fetch(RSVP_ENDPOINT + '?action=congrats&limit=200&_=' + Date.now(), {
+        method: 'GET',
+        cache: 'no-store',
+        redirect: 'follow'
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      let data = null;
+      try { data = await res.json(); } catch (err) { data = null; }
+      if (req !== congratsReq) return;
+
+      // The previous backend answers the health check without a messages
+      // array. Keep posting locked until the updated Apps Script is deployed,
+      // so a congrats submission can never be mistaken for an RSVP.
+      if (data && data.ok === true && !Array.isArray(data.messages)) {
+        congratsReady = false;
+        congrats = [];
+        congratsTotal = 0;
+        congratsForm.hidden = true;
+        cSendBtn.disabled = true;
+        cList.textContent = '';
+        cCountBadge.hidden = true;
+        cEmpty.hidden = false;
+        cEmpty.textContent = 'قسم التهاني قيد التجهيز، وسيظهر هنا قريبًا بإذن الله.';
+        cRefreshBtn.hidden = true;
+        congratsLoaded = true;
+        return;
+      }
+
+      if (!data || data.ok !== true || !Array.isArray(data.messages)) throw new Error('bad response');
+      congratsLoaded = true;
+
+      congrats = data.messages.map(normalizeCongrats).filter(Boolean);
+      const total = Number(data.total);
+      congratsTotal = isFinite(total) && total >= congrats.length ? total : congrats.length;
+      congratsReady = true;
+      congratsForm.hidden = false;
+      cSendBtn.disabled = congratsSending;
+      cRefreshBtn.hidden = false;
+      if (congratsNote.classList.contains('err') && !congratsSending) {
+        setCongratsNote(CONGRATS_DEFAULT_NOTE, false);
+      }
+      renderCongrats(opts.highlightId);
+    } catch (err) {
+      if (req !== congratsReq) return;
+      console.error('Congrats load failed:', err);
+      // Never enable posting until the updated backend has confirmed it
+      // understands the "congrats" action.
+      if (!congratsLoaded) {
+        congratsReady = false;
+        cSendBtn.disabled = true;
+      }
+      cEmpty.hidden = congrats.length > 0;
+      if (!congrats.length) cEmpty.textContent = 'تعذّر تحميل التهاني الآن. حاولوا تحديث الصفحة بعد قليل.';
+      if (!opts.silent) setCongratsNote('تعذّر تحميل التهاني حاليًا.', true);
+    } finally {
+      if (req === congratsReq) cRefreshBtn.disabled = false;
+    }
+  }
+
+  async function postCongrats(payload) {
+    const opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    };
+    let res;
+    try {
+      res = await fetch(RSVP_ENDPOINT, opts);
+    } catch (err) {
+      // Apps Script can block reading the cross-origin redirect even though
+      // the row was written. Retrying opaquely is safe: the payload id is
+      // fixed, so the script returns the existing message instead of creating
+      // a duplicate.
+      await fetch(RSVP_ENDPOINT, Object.assign({}, opts, { mode: 'no-cors' }));
+      return { ok: true, opaque: true };
+    }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    let data = null;
+    try { data = await res.json(); } catch (err) { /* non-JSON response */ }
+    if (data && data.ok === false) throw new Error(data.error || 'rejected');
+    return data || { ok: true };
+  }
+
+  cName.addEventListener('input', () => {
+    cName.removeAttribute('aria-invalid');
+    if (congratsNote.classList.contains('err')) setCongratsNote(CONGRATS_DEFAULT_NOTE, false);
+  });
+
+  cMsg.addEventListener('input', () => {
+    cMsg.removeAttribute('aria-invalid');
+    updateMsgCount();
+    if (congratsNote.classList.contains('err')) setCongratsNote(CONGRATS_DEFAULT_NOTE, false);
+  });
+
+  cRefreshBtn.addEventListener('click', () => { loadCongrats(); });
+
+  congratsForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (congratsSending) return;
+    if (!congratsReady) {
+      setCongratsNote('قسم التهاني غير متاح مؤقتًا. حدّثوا الصفحة ثم حاولوا مجددًا.', true);
+      return;
+    }
+
+    const name = cleanCongratsName(cName.value);
+    const message = cleanCongratsMessage(cMsg.value);
+    if (!name) {
+      cName.setAttribute('aria-invalid', 'true');
+      cName.focus();
+      setCongratsNote('فضلاً اكتب اسمك أولًا.', true);
+      return;
+    }
+    if (!message) {
+      cMsg.setAttribute('aria-invalid', 'true');
+      cMsg.focus();
+      setCongratsNote('فضلاً اكتب كلمة التهنئة أولًا.', true);
+      return;
+    }
+
+    // Honeypot: silently ignore bots.
+    if ($('cWebsite').value) return;
+
+    congratsSending = true;
+    cSendBtn.disabled = true;
+    const originalLabel = cSendTxt.textContent;
+    cSendTxt.textContent = 'جارٍ النشر…';
+    setCongratsNote('جارٍ نشر تهنئتكم…', false);
+
+    const localId = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+
+    try {
+      const res = await postCongrats({ action: 'congrats', id: localId, name: name, message: message });
+      const posted = res && res.message ? normalizeCongrats(res.message) : null;
+
+      if (posted) {
+        const existing = congrats.findIndex((m) => m.id === posted.id);
+        if (existing !== -1) {
+          congrats[existing] = posted;
+        } else {
+          congrats.unshift(posted);
+          if (!res.duplicate) congratsTotal += 1;
+          congratsTotal = Math.max(congratsTotal, congrats.length);
+        }
+        renderCongrats(posted.id);
+      } else {
+        // Opaque response: reload the wall and look for our message by id.
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        await loadCongrats({ silent: true });
+        const found = congrats.find((m) => m.id === localId);
+        if (!found) throw new Error('unconfirmed');
+        renderCongrats(found.id);
+      }
+
+      try { localStorage.setItem('khatm-congrats-name', name); } catch (err) { /* storage unavailable */ }
+      cMsg.value = '';
+      updateMsgCount();
+      cName.removeAttribute('aria-invalid');
+      cMsg.removeAttribute('aria-invalid');
+      setCongratsNote('تم نشر تهنئتكم، جزاكم الله خيرًا.', false);
+    } catch (err) {
+      console.error('Congrats post failed:', err);
+      setCongratsNote('تعذّر نشر التهنئة. تحققوا من الاتصال ثم حاولوا مرة أخرى.', true);
+    } finally {
+      congratsSending = false;
+      if (congratsReady) cSendBtn.disabled = false;
+      cSendTxt.textContent = originalLabel;
+    }
+  });
+
+  try {
+    const savedCongratsName = localStorage.getItem('khatm-congrats-name') || localStorage.getItem('khatm-rsvp-name');
+    if (savedCongratsName) cName.value = savedCongratsName;
+  } catch (err) { /* storage unavailable */ }
+  updateMsgCount();
+  loadCongrats();
 
   setCount(1);
 })();

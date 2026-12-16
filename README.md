@@ -16,22 +16,37 @@ The cover is a sealed envelope: the wax seal breaks, the flap opens, and the
 invitation card rises out while the nasheed «ربيع القلب» plays softly. Guests can
 mute it with the button at the bottom of the page.
 
-RSVP answers are stored in a **private Google Sheet** owned by the organizer.
+Guests can also leave a congratulation on the page («شاركونا التهنئة»). Messages
+appear on the wall immediately, and the organizer can delete any message from
+the private admin page (`admin.html`) or directly in the Google Sheet.
+
+RSVP answers and congratulations are stored in a **private Google Sheet** owned
+by the organizer.
 
 ---
 
 ## Before you share the link
 
-1. RSVP is wired to the Apps Script endpoint in `RSVP_ENDPOINT`. If you ever
-   deploy a new script, update that URL and open the `/exec` link to confirm it
-   returns `{"ok":true,"service":"khatm-rsvp"}`.
-2. Publish the Cloudflare Worker (see
+1. The RSVP form and the congratulations wall use the Apps Script endpoint in
+   `RSVP_ENDPOINT`. To publish the latest `apps-script/Code.gs`, open the Google
+   Sheet → **Extensions → Apps Script**, paste `Code.gs`, then
+   **Deploy → Manage deployments → Edit (✏️) → Version: New version → Deploy**.
+   Do not create a new deployment: the `/exec` URL stays the same. Open the
+   `/exec` link to confirm it returns
+   `{"ok":true,"service":"khatm-rsvp","congrats":true}`.
+2. Set the admin key used for deleting messages: in the Apps Script editor run
+   `setAdminKey()` once and enter a long random key (16+ characters), or add
+   `ADMIN_KEY` under **Project Settings → Script properties**. Keep the key
+   private — anyone who has it can delete messages.
+3. Publish the Cloudflare Worker (see
    [Public URL](#public-url--wwwatharmynusayba)) and open
    `https://www.athar.my/nusayba/` on a phone: check the envelope opening and
    that the nasheed starts and can be muted with the speaker button.
-3. Submit a test RSVP from the live site and confirm the row appears in the
-   sheet. Delete the test row.
-4. Check the event details in `EVENT` at the top of the script in
+4. Leave a test RSVP and a test congratulation from the live site: confirm the
+   RSVP row appears in the `RSVP` tab and the message appears on the wall. Open
+   `https://www.athar.my/nusayba/admin.html`, enter the key, and delete the test
+   message. Delete the test RSVP row in the sheet.
+5. Check the event details in `EVENT` at the top of the script in
    `index.html`:
 
    ```js
@@ -67,6 +82,11 @@ The RSVP form posts to the endpoint in `RSVP_ENDPOINT`; if it is missing or
 invalid, the form refuses to submit and shows an error instead of pretending to
 succeed. Local preview can be opened directly or served; the cover animation and
 audio work on any static server.
+
+The congratulations wall loads from the same endpoint (`?action=congrats`). If
+the deployed script is still the older RSVP-only version, the wall shows «قسم
+التهاني قيد التجهيز» and keeps posting disabled, so a guestbook entry can never
+be mistaken for an RSVP.
 
 ## Deploy to GitHub Pages
 
@@ -145,6 +165,7 @@ Pages redeploys automatically in about a minute.
 ```text
 khatm-invite/
 ├── index.html            # the whole invitation (HTML + CSS + JS)
+├── admin.html            # private page for deleting wall messages (noindex)
 ├── cloudflare/
 │   └── worker.js         # serves /nusayba via Cloudflare → GitHub Pages
 ├── assets/
@@ -154,7 +175,7 @@ khatm-invite/
 │   ├── og.jpg            # link preview image
 │   └── nasheed.mp3       # «ربيع القلب» (trimmed, normalized)
 ├── apps-script/
-│   └── Code.gs           # Google Sheets RSVP endpoint
+│   └── Code.gs           # Google Sheets endpoint: RSVP + congratulations wall
 ├── README.md
 ├── robots.txt            # allows link previews; noindex keeps it out of search
 └── .nojekyll             # serve files as-is on GitHub Pages
@@ -171,6 +192,36 @@ khatm-invite/
 - A hidden honeypot field silently ignores bots.
 - If the endpoint is not configured, the page refuses to submit and tells the
   guest to contact the organizers instead of pretending to succeed.
+
+## Congratulations wall
+
+- Guests write a name and a message (up to 300 characters; the name up to 80) in
+  the «شاركونا التهنئة» section. The entry is posted to the same Apps Script
+  endpoint with `action: "congrats"` and appears on the wall immediately,
+  newest first, without reloading the page.
+- Messages live in the `Congrats` tab of the organizer's Google Sheet (created
+  automatically on first use, with the id column hidden). They are public: the
+  endpoint returns the newest messages to anyone who opens the page. Do not
+  leave anything in that tab that should stay private.
+- Each message carries a random id generated in the browser. Retries are
+  idempotent: if the same id arrives twice (for example after a flaky
+  connection), the script returns the existing message instead of adding a
+  duplicate.
+- The script cleans whitespace and control characters, rejects values that
+  begin with `= + - @` (so Sheets never evaluates guest input as a formula),
+  caps the lengths, and ignores a hidden honeypot field.
+- All guest text is rendered with `textContent`, never as HTML.
+- **Deleting messages** — either:
+  - open `https://www.athar.my/nusayba/admin.html`, enter the admin key, and
+    press «حذف» then «تأكيد الحذف؟» next to a message; it disappears from the
+    site immediately; or
+  - delete the row in the `Congrats` tab in the Google Sheet.
+- The admin key is stored in the `ADMIN_KEY` script property and checked on the
+  server (`adminList` / `deleteCongrats` actions) with a constant-time
+  comparison. The admin page keeps it only in `sessionStorage` for the open tab,
+  and it is never present in the public page source. A wrong key shows «مفتاح
+  الإدارة غير صحيح»; if `ADMIN_KEY` has not been set, the page says so and
+  refuses to continue.
 
 ## Nasheed
 
@@ -194,9 +245,14 @@ is missing, the button hides itself and the invitation works normally.
 - The Worker stores nothing; it only forwards `GET`/`HEAD` requests for
   `/nusayba/*`.
 - RSVP data lives only in the organizer's Google Sheet, which is private by
-  default. The public page can add/update a row but cannot read the sheet.
+  default. The public page can add or update an RSVP row and add a
+  congratulation message, but it cannot read the RSVP tab.
+- Congratulations messages are public by design: anyone opening the page can
+  read the newest messages from the `Congrats` tab through the endpoint.
 - The Google Apps Script endpoint URL is visible in the page source. It only
-  accepts the RSVP fields and cannot access anything else in the Google account.
+  accepts the RSVP and congratulations actions described above and cannot
+  access anything else in the Google account. Deleting a message requires the
+  private `ADMIN_KEY`, which is never sent to the public page.
 - The site loads Google Fonts. No analytics, no trackers, no cookies.
 
 ## Credits
