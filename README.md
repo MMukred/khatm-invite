@@ -17,12 +17,7 @@ RSVP answers are stored in a **private Google Sheet** owned by the organizer.
 
 ## Before you share the link
 
-1. Complete [SETUP-RSVP.md](SETUP-RSVP.md) and paste the Apps Script `/exec`
-   URL into `RSVP_ENDPOINT` in `index.html`.
-2. Commit and push that change.
-3. Submit a test RSVP from the live site and confirm the row appears in the
-   sheet. Delete the test row.
-4. Check the event details in `EVENT` at the top of the script in
+1. Check the event details in `EVENT` at the top of the script in
    `index.html`:
 
    ```js
