@@ -93,9 +93,9 @@ function getSheet_() {
       .setFontColor('#FFFFFF');
     sheet.setFrozenRows(1);
     sheet.setColumnWidths(1, 2, 170);
-    sheet.setColumnWidth(3, 1, 90);
-    sheet.setColumnWidth(4, 1, 100);
-    sheet.setColumnWidth(5, 1, 170);
+    sheet.setColumnWidth(3, 90);
+    sheet.setColumnWidth(4, 100);
+    sheet.setColumnWidth(5, 170);
     // Keep the helper columns out of the way; unhide them if you need to debug.
     sheet.hideColumns(6, 2);
   }
