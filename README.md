@@ -76,14 +76,29 @@ Then, in the repository: **Settings → Pages → Build and deployment**:
 - **Folder:** `/ (root)`
 - **Save**
 
+### Custom domain — nusayba.athar.my
+
+This repo includes a `CNAME` file for `nusayba.athar.my`. In **Cloudflare →
+DNS → Records** for `athar.my`, add:
+
+| Type | Name | Target | Proxy status |
+| --- | --- | --- | --- |
+| CNAME | `nusayba` | `mmukred.github.io` | **DNS only** (grey cloud) |
+
+Then, in the repository: **Settings → Pages → Custom domain**, enter
+`nusayba.athar.my` and click **Save**. Wait for the DNS check to pass, then
+enable **Enforce HTTPS** (the certificate can take a few minutes).
+
 The site will be live at:
 
 ```text
-https://mmukred.github.io/khatm-invite/
+https://nusayba.athar.my/
 ```
 
-If you use a different account or repository name, update the two absolute URLs
-in the `<head>` of `index.html` (`og:url` and `og:image`) and the URL above.
+If you use a different domain, update the `CNAME` file and the two absolute URLs
+in the `<head>` of `index.html` (`og:url` and `og:image`). Do not enable the
+Cloudflare proxy for this record; GitHub Pages must see the CNAME directly to
+issue its HTTPS certificate.
 
 ### Updating the site
 
@@ -100,6 +115,7 @@ Pages redeploys automatically in about a minute.
 ```text
 khatm-invite/
 ├── index.html            # the whole invitation (HTML + CSS + JS)
+├── CNAME                 # nusayba.athar.my (GitHub Pages custom domain)
 ├── assets/
 │   ├── logo.png          # navy + gold logo (ivory sections)
 │   ├── logo-light.png    # cream + gold logo (navy sections)
