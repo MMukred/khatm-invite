@@ -1,4 +1,4 @@
-# دعوة مجلس ختم القرآن الكريم — نسيبة جحاف
+# دعوة مجلس ختم القرآن الكريم — الحافظة نسيبة مصطفى جحاف
 
 A static, mobile-first Arabic invitation site for **مجلس ختم القرآن الكريم**
 (من أكاديمية أثر), with a simple RSVP form:
@@ -57,19 +57,19 @@ by the organizer.
      weekday: 'الجمعة',
      dateLabel: '1 يناير 2027م',
      hijriLabel: '23 رجب 1448هـ',
-     timeLabel: 'يُعلن قريبًا',
-     timeKnown: false,
-     startsAt: '2027-01-01T00:00:00+08:00',
+     timeLabel: '5 عصرًا',
+     timeKnown: true,
+     startsAt: '2027-01-01T17:00:00+08:00',
      place: 'الجالية اليمنية',
      mapsUrl: ''
    };
    ```
 
    `startsAt` drives the countdown and the "add to calendar" link. Use the venue
-   timezone offset (`+08:00` in the current design). When the time is confirmed,
-   set `timeLabel` (for example `بعد صلاة العصر – 4:30 مساءً`), set
-   `timeKnown: true`, and put the matching time in `startsAt`. Until then the
-   calendar link adds an all-day event, avoiding a misleading midnight time.
+   timezone offset (`+08:00` in the current design). The current time is
+   `5 عصرًا` (`2027-01-01T17:00:00+08:00`); the calendar link adds a two-hour
+   event starting at 5:00 PM. To change the time later, update `timeLabel` and
+   `startsAt` together (and set `timeKnown: false` while the time is unconfirmed).
 
 ## Preview locally
 
