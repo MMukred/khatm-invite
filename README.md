@@ -57,18 +57,19 @@ by the organizer.
      weekday: 'الجمعة',
      dateLabel: '1 يناير 2027م',
      hijriLabel: '23 رجب 1448هـ',
-     timeLabel: '5 عصرًا',
+     timeLabel: 'الحضور 4:30 عصرًا',
      timeKnown: true,
-     startsAt: '2027-01-01T17:00:00+08:00',
+     startsAt: '2027-01-01T16:30:00+08:00',
      place: 'الجالية اليمنية',
      mapsUrl: ''
    };
    ```
 
    `startsAt` drives the countdown and the "add to calendar" link. Use the venue
-   timezone offset (`+08:00` in the current design). The current time is
-   `5 عصرًا` (`2027-01-01T17:00:00+08:00`); the calendar link adds a two-hour
-   event starting at 5:00 PM. To change the time later, update `timeLabel` and
+   timezone offset (`+08:00` in the current design). The displayed time is the
+   arrival time `الحضور 4:30 عصرًا` (`2027-01-01T16:30:00+08:00`, with the event
+   itself starting at 5:00 PM); the calendar link adds a two-hour event starting
+   at 4:30 PM. To change the time later, update `timeLabel` and
    `startsAt` together (and set `timeKnown: false` while the time is unconfirmed).
 
 ## Preview locally
