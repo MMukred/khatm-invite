@@ -25,6 +25,10 @@ const MAX_MESSAGE = 300;
 const MAX_LIST = 200;
 const MAX_LIST_ADMIN = 500;
 const ADMIN_KEY_PROP = 'ADMIN_KEY';
+// Optional fallback for the admin key. Leave empty in this repository; if
+// Script Properties are inconvenient, paste the key between the quotes in the
+// Apps Script editor only (never commit a real key here).
+var ADMIN_KEY_OVERRIDE = '';
 
 function doGet(e) {
   try {
@@ -222,10 +226,21 @@ function adminListCongrats_(data) {
   return { ok: true, messages: result.messages, total: result.total };
 }
 
+function getAdminKey_() {
+  if (typeof ADMIN_KEY_OVERRIDE !== 'undefined' && ADMIN_KEY_OVERRIDE) {
+    return String(ADMIN_KEY_OVERRIDE).trim();
+  }
+  try {
+    return String(PropertiesService.getScriptProperties().getProperty(ADMIN_KEY_PROP) || '').trim();
+  } catch (err) {
+    return '';
+  }
+}
+
 function checkAdmin_(data) {
-  const expected = PropertiesService.getScriptProperties().getProperty(ADMIN_KEY_PROP);
+  const expected = getAdminKey_();
   if (!expected) return { ok: false, error: 'admin_not_configured' };
-  const given = String(data && data.key != null ? data.key : '');
+  const given = String(data && data.key != null ? data.key : '').trim();
   if (!safeEqual_(given, expected)) return { ok: false, error: 'unauthorized' };
   return { ok: true };
 }

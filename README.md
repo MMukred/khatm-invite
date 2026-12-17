@@ -36,8 +36,11 @@ by the organizer.
    `{"ok":true,"service":"khatm-rsvp","congrats":true}`.
 2. Set the admin key used for deleting messages: in the Apps Script editor run
    `setAdminKey()` once and enter a long random key (16+ characters), or add
-   `ADMIN_KEY` under **Project Settings → Script properties**. Keep the key
-   private — anyone who has it can delete messages.
+   `ADMIN_KEY` under **Project Settings → Script properties**. If Script
+   Properties are not picked up, paste the key into `ADMIN_KEY_OVERRIDE` at the
+   top of `Code.gs` **in the Apps Script editor only**, save, and deploy a new
+   version (keep it empty in this repository). Keep the key private — anyone
+   who has it can delete messages.
 3. Publish the Cloudflare Worker (see
    [Public URL](#public-url--wwwatharmynusayba)) and open
    `https://www.athar.my/nusayba/` on a phone: check the envelope opening and
